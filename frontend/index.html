@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f7">
+  <meta name="description" content="أداة بحثية لتصنيف الأسئلة الطبية العربية حسب الموضوع.">
+  <title>بوصلة | تصنيف الأسئلة الطبية</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("nlu-theme");
+      const systemTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = savedTheme || systemTheme;
+    } catch {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="بوصلة، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 7.5v25M7.5 20h25" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="20" r="15" stroke="currentColor" stroke-width="1.6" opacity=".38"/></svg>
+        </span>
+        <span class="brand-copy"><strong>بوصلة</strong><small>تصنيف الأسئلة الطبية</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="service-status" id="service-status" role="status"><i class="status-dot"></i><span>جارٍ الاتصال بالنموذج</span></span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="تفعيل الوضع الداكن" aria-pressed="false" title="تفعيل الوضع الداكن">
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.1 15.2A8.3 8.3 0 0 1 8.8 3.9 8.5 8.5 0 1 0 20.1 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">توثيق الـ API <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> معالجة اللغة العربية · NLU</div>
+          <h1 id="hero-title">كل سؤال له <span>اتجاه.</span></h1>
+          <p>أدخل سؤالاً طبياً باللغة العربية، وسيقترح النموذج أقرب تصنيف لموضوعه.</p>
+          <div class="hero-note"><span class="note-icon" aria-hidden="true">✳</span><span>أداة بحثية للتصنيف اللغوي فقط، ولا تقدم تشخيصاً أو نصيحة طبية.</span></div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="visual-center"><span>سؤالك</span><b>؟</b></div>
+          <span class="orbit-tag tag-joint"><i>◈</i> العظام والمفاصل</span>
+          <span class="orbit-tag tag-mind"><i>◉</i> الصحة النفسية</span>
+          <span class="orbit-tag tag-general"><i>✣</i> الطب العام</span>
+          <span class="visual-spark spark-one">✳</span><span class="visual-spark spark-two">✧</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="تصنيف سؤال طبي">
+        <div class="input-panel panel">
+          <div class="panel-heading">
+            <div><span class="step-label">01 <span>· ابدأ بسؤالك</span></span><h2>ما الذي يشغلك؟</h2></div>
+            <span class="input-language"><span class="language-dot"></span> العربية</span>
+          </div>
+          <form id="question-form">
+            <label class="visually-hidden" for="question">اكتب السؤال الطبي باللغة العربية</label>
+            <div class="textarea-wrap">
+              <textarea id="question" name="question" maxlength="2000" placeholder="مثال: أعاني من ألم في الركبة عند صعود الدرج..." required></textarea>
+              <div class="textarea-footer"><span>اكتب السؤال كما تود تصنيفه</span><span id="char-count">0 / 2000</span></div>
+            </div>
+            <div class="form-actions">
+              <label class="top-k-control" for="top-k">عدد التصنيفات <select id="top-k" name="top-k"><option value="3" selected>3 نتائج</option><option value="1">نتيجة واحدة</option><option value="2">نتيجتان</option><option value="4">4 نتائج</option><option value="5">5 نتائج</option></select></label>
+              <button class="submit-button" id="submit-button" type="submit" disabled><span>حلّل السؤال</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </form>
+          <div class="examples"><span class="examples-label">أو ابدأ بأحد الأمثلة</span><div class="example-chips">
+            <button type="button" class="example-chip" data-example="أشعر بألم في الركبة يزداد عند صعود الدرج">ألم الركبة <span>↗</span></button>
+            <button type="button" class="example-chip" data-example="أعاني من قلق مستمر وصعوبة في النوم">القلق والنوم <span>↗</span></button>
+            <button type="button" class="example-chip" data-example="لدي صداع وحرارة منذ يومين">صداع وحرارة <span>↗</span></button>
+          </div></div>
+        </div>
+
+        <aside class="result-panel panel" id="result-panel" aria-live="polite" aria-label="نتيجة التصنيف">
+          <div class="result-topline"><span class="step-label">02 <span>· النتيجة</span></span><span class="result-symbol" aria-hidden="true">⌁</span></div>
+          <div id="result-content" class="result-content">
+            <div class="empty-state">
+              <div class="empty-illustration" aria-hidden="true"><span class="empty-orbit"></span><span class="empty-core">?</span><i class="empty-star star-a">✳</i><i class="empty-star star-b">✧</i></div>
+              <h2>التصنيف بانتظارك</h2>
+              <p>اكتب سؤالاً واضغط «حلّل السؤال» لتظهر الفئات الأقرب.</p>
+            </div>
+          </div>
+          <div class="result-footnote"><span aria-hidden="true">ⓘ</span> النتيجة احتمال لغوي، وليست تقييماً لحالتك الصحية.</div>
+        </aside>
+      </section>
+
+      <section class="how-it-works" aria-label="معلومات عن التصنيف">
+        <div class="how-heading"><span class="eyebrow-line"></span><span>ببساطة</span></div>
+        <div class="how-item"><span class="how-number">01</span><div><strong>اكتب سؤالك</strong><p>باللهجة أو العربية الفصحى.</p></div></div>
+        <span class="how-arrow" aria-hidden="true">←</span>
+        <div class="how-item"><span class="how-number">02</span><div><strong>يحلل النموذج الكلمات</strong><p>ويبحث عن أقرب موضوع.</p></div></div>
+        <span class="how-arrow" aria-hidden="true">←</span>
+        <div class="how-item"><span class="how-number">03</span><div><strong>يعرض احتمالاته</strong><p>مع درجة الثقة لكل فئة.</p></div></div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>بوصلة <span class="footer-separator">/</span> مشروع بحثي في فهم اللغة العربية</span><span>لا يغني عن استشارة المختصين عند الحاجة.</span></footer>
+  </div>
+</body>
+</html>
+
+
+
+

@@ -5,6 +5,9 @@ A small NLU project that classifies Arabic medical questions into five broad cat
 ## Project layout
 
 ```text
+backend/app/                      FastAPI application source
+backend/requirements.txt          Backend dependencies
+frontend/                        Arabic RTL web interface and theme assets
 data/raw/                         Scraped Q&A dataset used for training
 notebooks/01_scrape_altibbi_qa.ipynb
 notebooks/02_train_arabic_medical_classifier.ipynb
@@ -34,4 +37,22 @@ print(classifier.predict("أعاني من ألم في الركبة"))
 ```
 
 The exported model card documents its evaluation scores and limitations. It is a research classifier trained on a small dataset from one source, not a medical decision tool.
+
+
+## FastAPI backend
+
+Install the API and model dependencies from the repository root, then start the server:
+
+```bash
+pip install -r backend/requirements.txt
+uvicorn backend.app.main:app --reload
+```
+
+The frontend supports light and dark themes, remembers the selected mode, and follows the system appearance on first visit. The frontend is served at `http://127.0.0.1:8000/`; interactive API documentation is available at `http://127.0.0.1:8000/docs`. Open the frontend through that server URL; opening `frontend/index.html` directly does not connect it to the API.
+
+- `GET /health` reports whether the model loaded.
+- `POST /api/v1/predict` classifies one question. Send `{"text": "أعاني من ألم في الركبة", "top_k": 3}`.
+- `POST /api/v1/predict/batch` classifies up to 32 questions. Send `{"texts": ["سؤال أول", "سؤال ثان"], "top_k": 3}`.
+
+Requests accept text up to 2,000 characters. `top_k` can be from 1 to 5. The response includes the predicted category, confidence, whether the classifier accepted the result using its configured confidence threshold, and the top categories. An empty or whitespace-only question receives an empty, unaccepted prediction from the model.
 

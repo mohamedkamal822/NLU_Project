@@ -1,3 +1,4 @@
 # inference dependencies (add fastapi, uvicorn and pydantic in the API project)
 tensorflow==2.21.0
+keras==3.15.1
 numpy==2.4.6
