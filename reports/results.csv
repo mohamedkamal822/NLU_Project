@@ -1,0 +1,9 @@
+Model,Type,Val accuracy,Val macro-F1,Test accuracy,Test macro-F1,Parameters,Epochs,Seconds
+TF-IDF chars + LogReg,Baseline,0.627,0.628,0.62,0.615,-,-,-
+Naive Bayes,Baseline,0.553,0.552,0.6,0.597,-,-,-
+TF-IDF words + LogReg,Baseline,0.547,0.545,0.6,0.593,-,-,-
+BiGRU,Neural,0.513,0.512,0.553,0.563,"242,565",16,9
+GRU,Neural,0.44,0.437,0.407,0.384,"217,285",15,7
+BiLSTM,Neural,0.487,0.435,0.407,0.375,"258,693",13,8
+SimpleRNN,Neural,0.353,0.332,0.44,0.421,"200,581",13,14
+LSTM,Neural,0.36,0.314,0.447,0.371,"225,349",14,11

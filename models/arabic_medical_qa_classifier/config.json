@@ -1,0 +1,82 @@
+{
+  "model_name": "BiGRU",
+  "architecture": {
+    "cell": "GRU",
+    "bidirectional": true,
+    "emb_dim": 64,
+    "units": 64
+  },
+  "seq_len": 32,
+  "max_tokens": 3000,
+  "vocab_size": 3000,
+  "min_confidence": 0.5,
+  "num_classes": 5,
+  "split": {
+    "train": 699,
+    "validation": 150,
+    "test": 150
+  },
+  "metrics": {
+    "Naive Bayes": {
+      "val_acc": 0.5533333333333333,
+      "val_f1": 0.5519166887144664,
+      "test_acc": 0.6,
+      "test_f1": 0.5965363071072511
+    },
+    "TF-IDF words + LogReg": {
+      "val_acc": 0.5466666666666666,
+      "val_f1": 0.5450899008013523,
+      "test_acc": 0.6,
+      "test_f1": 0.5927223941137425
+    },
+    "TF-IDF chars + LogReg": {
+      "val_acc": 0.6266666666666667,
+      "val_f1": 0.6283542295699607,
+      "test_acc": 0.62,
+      "test_f1": 0.6151497088291359
+    },
+    "SimpleRNN": {
+      "val_acc": 0.35333333333333333,
+      "val_f1": 0.332326468344775,
+      "test_acc": 0.44,
+      "test_f1": 0.4213695593005937
+    },
+    "LSTM": {
+      "val_acc": 0.36,
+      "val_f1": 0.3136436592518418,
+      "test_acc": 0.44666666666666666,
+      "test_f1": 0.37060709276698056
+    },
+    "GRU": {
+      "val_acc": 0.44,
+      "val_f1": 0.4370577466637009,
+      "test_acc": 0.4066666666666667,
+      "test_f1": 0.384326866105898
+    },
+    "BiLSTM": {
+      "val_acc": 0.4866666666666667,
+      "val_f1": 0.43505335244465676,
+      "test_acc": 0.4066666666666667,
+      "test_f1": 0.37503188750247574
+    },
+    "BiGRU": {
+      "val_acc": 0.5133333333333333,
+      "val_f1": 0.5115564979126085,
+      "test_acc": 0.5533333333333333,
+      "test_f1": 0.5626782074239701
+    }
+  },
+  "test_at_min_confidence": {
+    "coverage": 0.7533333333333333,
+    "accuracy_on_answered": 0.6283185840707964
+  },
+  "data_hash": "18215597b0",
+  "seed": 42,
+  "versions": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.6.1"
+  },
+  "created_utc": "2026-12-13T23:50:03+00:00"
+}

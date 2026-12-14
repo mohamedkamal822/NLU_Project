@@ -1,0 +1,27 @@
+[
+  {
+    "id": 0,
+    "ar": "أمراض العضلات والعظام و المفاصل",
+    "en": "Musculoskeletal"
+  },
+  {
+    "id": 1,
+    "ar": "أمراض نفسية",
+    "en": "Psychiatric disorders"
+  },
+  {
+    "id": 2,
+    "ar": "الصحة الجنسية",
+    "en": "Sexual health"
+  },
+  {
+    "id": 3,
+    "ar": "الصحة النفسية",
+    "en": "Mental health"
+  },
+  {
+    "id": 4,
+    "ar": "الطب العام",
+    "en": "General medicine"
+  }
+]
